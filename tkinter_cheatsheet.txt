@@ -1,0 +1,87 @@
+
+==============================
+   🐍 Tkinter Cheatsheet
+==============================
+
+🔹 Ventana principal
+------------------------------
+root = tk.Tk()                  # Crear ventana principal
+root.title("Mi App")            # Título de la ventana
+root.geometry("400x300")        # Tamaño (ancho x alto)
+root.mainloop()                 # Inicia la app
+
+🔹 Layouts
+------------------------------
+.pack()   → Coloca widgets uno debajo de otro
+.grid()   → Coloca widgets en forma de tabla (row, column)
+.place()  → Coloca widgets en coordenadas exactas (x, y)
+
+🔹 Widgets básicos
+------------------------------
+Label        → Texto estático
+Button       → Botón clicable
+Entry        → Caja de texto (una línea)
+Text         → Caja de texto (multi-línea)
+Checkbutton  → Casilla de verificación
+Radiobutton  → Botón de opción
+Listbox      → Lista de elementos
+Combobox     → Lista desplegable (de ttk)
+Treeview     → Tabla o lista jerárquica (de ttk)
+Canvas       → Dibujos, gráficos, imágenes
+Menu         → Menús desplegables
+Frame        → Contenedor de widgets
+
+🔹 Ejemplo básico
+------------------------------
+import tkinter as tk
+from tkinter import ttk, messagebox
+
+root = tk.Tk()
+tk.Label(root, text="Hola Tkinter").pack()
+tk.Button(root, text="Click", command=lambda: messagebox.showinfo("Hola", "Botón presionado")).pack()
+ttk.Combobox(root, values=["Opción 1", "Opción 2"]).pack()
+root.mainloop()
+
+🔹 Eventos
+------------------------------
+.bind("<Button-1>", funcion)   # Click izquierdo
+.bind("<Button-3>", funcion)   # Click derecho
+.bind("<Key>", funcion)        # Cualquier tecla
+.bind("<Return>", funcion)     # Enter
+.bind("<Escape>", funcion)     # Escape
+
+🔹 Métodos comunes
+------------------------------
+widget.pack()                   # Colocar widget
+widget.config(option=value)     # Cambiar propiedad
+widget.cget("option")           # Obtener propiedad
+widget.destroy()                # Eliminar widget
+widget.bind(evento, funcion)    # Asociar evento
+
+widget.get()                    # Obtener valor (Entry, Text, Combobox)
+widget.insert(pos, text)        # Insertar texto
+widget.delete(start, end)       # Eliminar texto
+
+🔹 Cuadros de diálogo
+------------------------------
+from tkinter import filedialog, messagebox
+filedialog.askopenfilename()    # Abrir archivo
+filedialog.asksaveasfilename()  # Guardar archivo
+messagebox.showinfo("Título", "Mensaje")
+messagebox.showwarning("Atención", "Mensaje")
+messagebox.askyesno("Confirmar", "¿Seguro?")
+
+🔹 Canvas (dibujos)
+------------------------------
+canvas = tk.Canvas(root, width=200, height=200)
+canvas.pack()
+canvas.create_rectangle(50, 50, 150, 150, fill="blue")
+canvas.create_text(100, 100, text="Hola")
+
+Grid() ejemplo.
+(row=0)   A   B   C
+(row=1)   D   E   F
+(row=2)   G   H   I
+          |   |   |
+        col=0 col=1 col=2
+
